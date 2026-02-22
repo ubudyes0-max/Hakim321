@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Poster - Cinematic Wide</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            background-color: #000;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* --- BACKGROUND SLOWMO --- */
+        .hero-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .bg-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 3s ease-in-out, transform 15s linear; 
+            opacity: 0;
+            z-index: 1;
+        }
+
+        .bg-slide.active {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%);
+            z-index: 2;
+        }
+
+        /* --- TEXT SETTINGS (MELEBAR KE SAMPING) --- */
+        .content {
+            position: relative;
+            z-index: 10;
+            width: 95%; /* Menggunakan hampir seluruh lebar layar */
+            max-width: 1200px; /* Batas maksimal agar tidak terlalu jauh di layar PC */
+        }
+
+        .text-wrapper {
+            transition: opacity 2.5s ease-in-out;
+            opacity: 0;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .text-wrapper.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        h1 {
+            font-size: clamp(35px, 8vw, 70px); /* Sedikit diperkecil agar tidak meninggi */
+            margin: 0 0 10px 0;
+            letter-spacing: 20px; /* Jarak antar huruf diperlebar agar makin lebar */
+            text-transform: uppercase;
+            font-weight: 900;
+            background: linear-gradient(to right, #fff 20%, #bbb 50%, #fff 80%);
+            background-size: 200% auto;
+            color: #000;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+
+        .subtitle {
+            font-style: italic;
+            font-size: clamp(14px, 2.5vw, 19px);
+            margin: 0 auto;
+            font-weight: 300;
+            line-height: 1.4;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 2px 2px 15px rgba(0,0,0,1);
+            max-width: 90%; /* Memaksa teks memanjang ke samping */
+            white-space: nowrap; /* Mencegah teks turun ke bawah jika layar cukup luas */
+        }
+
+        /* Untuk layar HP, biarkan membungkus sedikit agar tidak terpotong */
+        @media (max-width: 600px) {
+            .subtitle { white-space: normal; }
+        }
+
+        .footer-info {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            font-size: 10px;
+            letter-spacing: 5px;
+            opacity: 0.4;
+            z-index: 10;
+        }
+
+        /* Salju */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            z-index: 5;
+            animation: fall 15s linear infinite;
+            color: white;
+        }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
+    </style>
+</head>
+<body onclick="playMusic()">
+
+    <audio id="myAudio" loop>
+        <source src="bukti.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="hero-container">
+        <div class="bg-slide active" style="background-image: url('laki_reaksi.png');"></div>
+        <div class="bg-slide" style="background-image: url('foto2.png');"></div>
+
+        <div class="overlay"></div>
+        
+        <div class="content">
+            <div class="text-wrapper active">
+                <h1>REDA.</h1>
+                <p class="subtitle">"Ada banyak kata yang akhirnya memilih pulang sebagai sepi, sebab telinga yang paling setia hanyalah diri sendiri."</p>
+            </div>
+
+            <div class="text-wrapper">
+                <h1>IKHLAS.</h1>
+                <p class="subtitle">"Melepaskan bukan berarti kalah, tapi memberi ruang agar hatimu kembali bernapas dan menemukan arah."</p>
+            </div>
+        </div>
+
+        <div class="footer-info">@IMSBR12 — Est. 2024</div>
+    </div>
+
+    <script>
+        function playMusic() {
+            document.getElementById("myAudio").play();
+        }
+
+        let currentIndex = 0;
+        const slides = document.querySelectorAll('.bg-slide');
+        const texts = document.querySelectorAll('.text-wrapper');
+
+        function nextSlide() {
+            slides[currentIndex].classList.remove('active');
+            texts[currentIndex].classList.remove('active');
+            currentIndex = (currentIndex + 1) % slides.length;
+            slides[currentIndex].classList.add('active');
+            texts[currentIndex].classList.add('active');
+        }
+
+        setInterval(nextSlide, 8000);
+
+        (function() {
+            function createSnowflake() {
+                var snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.style.left = Math.random() * 100 + 'vw';
+                snowflake.style.animationDuration = (Math.random() * 8 + 7) + 's'; 
+                snowflake.innerHTML = '&#10052;'; 
+                document.body.appendChild(snowflake);
+                setTimeout(() => { snowflake.remove(); }, 15000);
+            }
+            setInterval(createSnowflake, 450);
+        })();
+    </script>
+</body>
+</html>
